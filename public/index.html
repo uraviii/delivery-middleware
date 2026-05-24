@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Middleware App</title>
+
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <section id="loginSection" class="login-section">
+      <div class="login-card">
+        <div class="brand">
+          <div class="brand-icon">🍔</div>
+          <h1>Delivery Middleware</h1>
+          <p>Sistema distribuido con usuarios por rol y pedidos en tiempo real</p>
+        </div>
+
+        <form id="loginForm">
+          <label>Correo</label>
+          <input type="email" id="correo" placeholder="cliente@demo.com" required />
+
+          <label>Contraseña</label>
+          <input type="password" id="password" placeholder="123456" required />
+
+          <button type="submit">Ingresar</button>
+        </form>
+
+        <div class="demo-users">
+          <h3>Usuarios de prueba</h3>
+          <button onclick="loginDemo('cliente@demo.com')">Cliente</button>
+          <button onclick="loginDemo('restaurante@demo.com')">Restaurante</button>
+          <button onclick="loginDemo('repartidor@demo.com')">Repartidor</button>
+          <button onclick="loginDemo('admin@demo.com')">Admin</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardSection" class="dashboard-section oculto">
+
+      <aside class="sidebar">
+        <div>
+          <h2>🚚 Delivery</h2>
+          <p id="usuarioInfo">Usuario</p>
+        </div>
+
+        <nav>
+          <button id="btnCliente" class="nav-btn oculto" onclick="mostrarPanel('cliente')">Panel Cliente</button>
+          <button id="btnRestaurante" class="nav-btn oculto" onclick="mostrarPanel('restaurante')">Panel Restaurante</button>
+          <button id="btnRepartidor" class="nav-btn oculto" onclick="mostrarPanel('repartidor')">Panel Repartidor</button>
+          <button id="btnAdmin" class="nav-btn oculto" onclick="mostrarPanel('admin')">Panel Admin</button>
+        </nav>
+
+        <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+      </aside>
+
+      <main class="content">
+
+        <header class="topbar">
+          <div>
+            <h1 id="panelTitulo">Panel</h1>
+            <p>Middleware activo, sincronizando pedidos en tiempo real.</p>
+          </div>
+          <span id="socketStatus" class="status">Conectando...</span>
+        </header>
+
+        <section id="panelCliente" class="panel oculto">
+          <h2>Realizar pedido</h2>
+
+          <div class="grid-productos" id="productosContainer"></div>
+
+          <div class="pedido-form">
+            <h3>Datos de entrega</h3>
+            <input type="text" id="direccion" placeholder="Ejemplo: Av. Principal 123" />
+            <button onclick="crearPedido()">Crear pedido</button>
+          </div>
+
+          <h2>Mis pedidos</h2>
+          <div id="misPedidosContainer" class="pedidos-grid"></div>
+        </section>
+
+        <section id="panelRestaurante" class="panel oculto">
+          <h2>Pedidos del restaurante</h2>
+          <p>Gestiona los pedidos recibidos y actualiza su preparación.</p>
+          <div id="pedidosRestauranteContainer" class="pedidos-grid"></div>
+        </section>
+
+        <section id="panelRepartidor" class="panel oculto">
+          <h2>Pedidos para reparto</h2>
+          <p>Acepta pedidos listos y actualiza el estado de entrega.</p>
+          <div id="pedidosRepartidorContainer" class="pedidos-grid"></div>
+        </section>
+
+        <section id="panelAdmin" class="panel oculto">
+          <h2>Monitoreo general</h2>
+          <p>Vista global del sistema distribuido.</p>
+
+          <div class="stats">
+            <div class="stat-card">
+              <h3 id="totalPedidos">0</h3>
+              <p>Total pedidos</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="pedidosPendientes">0</h3>
+              <p>Pendientes</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="pedidosEntregados">0</h3>
+              <p>Entregados</p>
+            </div>
+          </div>
+
+          <div id="pedidosAdminContainer" class="pedidos-grid"></div>
+        </section>
+
+      </main>
+    </section>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
